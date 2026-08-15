@@ -357,7 +357,7 @@ async function chargerMessages() {
 
     const { data, error } = await supabaseClient
         .from("messages")
-       .select("identifiant, created_at, nom, indicatif, message")
+       .select("id, created_at, nom, indicatif, message")
        .order("created_at", { ascending: false });
 
     chargement.style.display = "none";
