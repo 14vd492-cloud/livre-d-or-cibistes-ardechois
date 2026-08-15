@@ -4,132 +4,556 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Livre d'or — Les Cibistes Libres Ardéchois</title>
+<title>Livre d'or - Les Cibistes Libres Ardéchois</title>
+
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background: #f2f2f2;
-        color: #222;
-    }
 
-    header {
-        background: linear-gradient(135deg, #003cff, #e30613);
-        color: white;
-        text-align: center;
-        padding: 35px 20px;
-    }
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    color: #222;
+}
+
+/* EN-TÊTE */
+
+header {
+    background: linear-gradient(135deg, #003cff, #e30613);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 38px;
+}
+
+header p {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* CONTENEUR */
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+/* BLOCS */
+
+.box {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+}
+
+.box h2 {
+    margin-top: 0;
+    color: #003cff;
+}
+
+/* FORMULAIRE */
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 6px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    margin-top: 20px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #003cff;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #002bb5;
+}
+
+button:disabled {
+    background: #999;
+    cursor: wait;
+}
+
+/* MESSAGE DE STATUT */
+
+#statut {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* MESSAGES */
+
+.message {
+    background: #f8f8f8;
+    border-left: 5px solid #003cff;
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 8px;
+}
+
+.message-nom {
+    font-weight: bold;
+    color: #003cff;
+    font-size: 18px;
+}
+
+.message-indicatif {
+    color: #555;
+    margin-top: 4px;
+}
+
+.message-date {
+    color: #777;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.message-texte {
+    margin-top: 12px;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+/* CHARGEMENT */
+
+#chargement {
+    text-align: center;
+    color: #666;
+    padding: 20px;
+}
+
+/* PIED DE PAGE */
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
 
     header h1 {
-        margin: 0;
-        font-size: 38px;
+        font-size: 30px;
     }
 
     header p {
-        font-size: 18px;
-        margin-top: 10px;
+        font-size: 16px;
     }
 
-    .container {
-        max-width: 900px;
-        margin: 35px auto;
-        padding: 0 20px;
-    }
-
-    .intro {
-        background: white;
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-        text-align: center;
-    }
-
-    .intro h2 {
-        color: #003cff;
-    }
-
-    .livre-or {
-        margin-top: 30px;
-        background: white;
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-    }
-
-    .livre-or h2 {
-        color: #e30613;
-    }
-
-    .message {
-        border-left: 5px solid #003cff;
-        background: #f7f7f7;
+    .box {
         padding: 18px;
-        margin-top: 20px;
-        border-radius: 6px;
     }
 
-    .message strong {
-        color: #003cff;
-    }
+}
 
-    footer {
-        text-align: center;
-        padding: 25px;
-        margin-top: 40px;
-        background: #222;
-        color: white;
-    }
 </style>
 </head>
 
 <body>
 
 <header>
+
     <h1>📖 Livre d'or</h1>
+
     <p>Les Cibistes Libres Ardéchois</p>
+
 </header>
+
 
 <div class="container">
 
-    <section class="intro">
+
+    <!-- BIENVENUE -->
+
+    <div class="box">
+
         <h2>📻 Bienvenue dans notre Livre d'or</h2>
 
         <p>
-            Cet espace est destiné à tous les passionnés de radio,
-            de CB, de radioamateurisme et de communication.
+            Cet espace est destiné à tous les passionnés
+            de radio, de CB, de radioamateurisme et de communication.
         </p>
 
         <p>
-            Vous pourrez bientôt laisser un petit message,
-            partager votre expérience ou simplement saluer
-            les membres du groupe.
+            Laissez-nous un petit message, partagez votre expérience
+            ou simplement saluez les membres du groupe.
         </p>
 
         <p>
-            <strong>73 à toutes et à tous !</strong> 📡
+            <strong>73 à toutes et à tous ! 📡</strong>
         </p>
-    </section>
 
-    <section class="livre-or">
+    </div>
+
+
+    <!-- FORMULAIRE -->
+
+    <div class="box">
+
+        <h2>✍️ Laisser un message</h2>
+
+        <form id="formulaire">
+
+            <label for="nom">Votre nom</label>
+
+            <input
+                type="text"
+                id="nom"
+                maxlength="80"
+                placeholder="Exemple : Jean Paul"
+                required
+            >
+
+            <label for="indicatif">Indicatif</label>
+
+            <input
+                type="text"
+                id="indicatif"
+                maxlength="30"
+                placeholder="Exemple : 14VD492"
+            >
+
+            <label for="message">Votre message</label>
+
+            <textarea
+                id="message"
+                maxlength="1000"
+                placeholder="Écrivez votre message ici..."
+                required
+            ></textarea>
+
+            <button type="submit" id="bouton">
+                📤 Publier mon message
+            </button>
+
+        </form>
+
+        <div id="statut"></div>
+
+    </div>
+
+
+    <!-- MESSAGES -->
+
+    <div class="box">
+
         <h2>💬 Les messages de nos visiteurs</h2>
 
-        <div class="message">
-            <strong>Jean Paul — Les Cibistes Libres Ardéchois</strong>
-            <p>
-                Bienvenue dans notre nouveau Livre d'or !
-                Cette première version est actuellement en préparation.
-            </p>
+        <div id="chargement">
+            Chargement des messages...
         </div>
 
-    </section>
+        <div id="messages"></div>
+
+    </div>
 
 </div>
 
+
 <footer>
-    📻 Les Cibistes Libres Ardéchois<br>
-    73 à toutes et à tous !
+
+    <p>📻 Les Cibistes Libres Ardéchois</p>
+
+    <p>73 à toutes et à tous !</p>
+
 </footer>
+
+
+<script>
+
+/* =========================================================
+   CONFIGURATION SUPABASE
+   ========================================================= */
+
+/*
+   IMPORTANT :
+
+   Remplace uniquement :
+
+
+   par ta clé PUBLIABLE Supabase.
+
+   NE METS JAMAIS la clé secrète ici.
+*/
+
+const SUPABASE_URL =
+    "https://ippugvndcbgckmujuiif.supabase.co";
+const SUPABASE_ANON_KEY =
+"sb_publishable_2M8U19WP06V1ue2S5K5OvA_JJw4eiL0";
+
+
+
+/* Connexion à Supabase */
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+
+/* =========================================================
+   ÉLÉMENTS DE LA PAGE
+   ========================================================= */
+
+const formulaire = document.getElementById("formulaire");
+const bouton = document.getElementById("bouton");
+const statut = document.getElementById("statut");
+const messages = document.getElementById("messages");
+const chargement = document.getElementById("chargement");
+
+
+/* =========================================================
+   CHARGER LES MESSAGES
+   ========================================================= */
+
+async function chargerMessages() {
+
+    chargement.style.display = "block";
+    messages.innerHTML = "";
+
+    const { data, error } = await supabaseClient
+        .from("messages")
+        .select("id, created_at, nom, indicatif, message")
+        .order("created_at", { ascending: false });
+
+    chargement.style.display = "none";
+
+
+    if (error) {
+
+        console.error(error);
+
+        messages.innerHTML =
+            "<p>❌ Impossible de charger les messages pour le moment.</p>";
+
+        return;
+    }
+
+
+    if (!data || data.length === 0) {
+
+        messages.innerHTML =
+            "<p>📖 Aucun message pour le moment. Soyez le premier à laisser un message !</p>";
+
+        return;
+    }
+
+
+    data.forEach(function (element) {
+
+        const bloc = document.createElement("div");
+        bloc.className = "message";
+
+
+        const nom = document.createElement("div");
+        nom.className = "message-nom";
+        nom.textContent = element.nom || "Visiteur";
+
+
+        const indicatif = document.createElement("div");
+        indicatif.className = "message-indicatif";
+
+        if (element.indicatif) {
+
+            indicatif.textContent =
+                "📻 " + element.indicatif;
+
+        }
+
+
+        const texte = document.createElement("div");
+        texte.className = "message-texte";
+        texte.textContent = element.message;
+
+
+        const date = document.createElement("div");
+        date.className = "message-date";
+
+
+        if (element.created_at) {
+
+            const dateObjet =
+                new Date(element.created_at);
+
+            date.textContent =
+                "📅 " +
+                dateObjet.toLocaleDateString(
+                    "fr-FR",
+                    {
+                        day: "2-digit",
+                        month: "2-digit",
+                        year: "numeric"
+                    }
+                ) +
+                " à " +
+                dateObjet.toLocaleTimeString(
+                    "fr-FR",
+                    {
+                        hour: "2-digit",
+                        minute: "2-digit"
+                    }
+                );
+        }
+
+
+        bloc.appendChild(nom);
+        bloc.appendChild(indicatif);
+        bloc.appendChild(texte);
+        bloc.appendChild(date);
+
+        messages.appendChild(bloc);
+
+    });
+
+}
+
+
+/* =========================================================
+   ENVOYER UN MESSAGE
+   ========================================================= */
+
+formulaire.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+
+    const nom =
+        document.getElementById("nom")
+        .value
+        .trim();
+
+
+    const indicatif =
+        document.getElementById("indicatif")
+        .value
+        .trim()
+        .toUpperCase();
+
+
+    const message =
+        document.getElementById("message")
+        .value
+        .trim();
+
+
+    if (!nom || !message) {
+
+        statut.textContent =
+            "⚠️ Merci de remplir votre nom et votre message.";
+
+        return;
+    }
+
+
+    bouton.disabled = true;
+
+    bouton.textContent =
+        "⏳ Publication en cours...";
+
+
+    statut.textContent = "";
+
+
+    const { error } = await supabaseClient
+        .from("messages")
+        .insert([
+            {
+                nom: nom,
+                indicatif: indicatif,
+                message: message
+            }
+        ]);
+
+
+    if (error) {
+
+        console.error(error);
+
+        statut.textContent =
+            "❌ Le message n'a pas pu être publié.";
+
+        bouton.disabled = false;
+
+        bouton.textContent =
+            "📤 Publier mon message";
+
+        return;
+    }
+
+
+    /* Message envoyé */
+
+    statut.textContent =
+        "✅ Merci ! Votre message a bien été publié.";
+
+
+    formulaire.reset();
+
+
+    bouton.disabled = false;
+
+    bouton.textContent =
+        "📤 Publier mon message";
+
+
+    /* Actualiser la liste */
+
+    await chargerMessages();
+
+});
+
+
+/* =========================================================
+   DÉMARRAGE
+   ========================================================= */
+
+chargerMessages();
+
+</script>
 
 </body>
 </html>
