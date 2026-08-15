@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+f<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -357,7 +357,7 @@ async function chargerMessages() {
 
     const { data, error } = await supabaseClient
         .from("messages")
-        .select("id, created_at, nom, indicatif, message")
+       .select("identifiant, created_at, nom, indicatif, message")
         .order("created_at", { ascending: false });
 
     chargement.style.display = "none";
